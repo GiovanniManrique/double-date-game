@@ -10,7 +10,7 @@
   const me = rnd(12).map(x => (x % 36).toString(36)).join('');
 
   // ---------- the room ----------
-  const socks = [], subs = [], inbox = {}, notes = []; let mine = {}, v = 0, wait = 300, timer = 0, told = '', wasUp = false;
+  const lists = {}, socks = [], subs = [], inbox = {}, notes = []; let mine = {}, v = 0, wait = 300, timer = 0, told = '', wasUp = false;
   const up = () => socks.some(s => s.ready), now = () => Date.now();
   const all = () => { const m = new Map(); for (const s of socks) if (s.ready) for (const [id, x] of s.peers) { const o = m.get(id); if (!o || o.v < x.v) m.set(id, x); } return m; };
   const peers = () => [{ peer: me, isMe: true, sameTab: true, presence: mine }, ...[...all()].map(([id, x]) => ({ peer: id, isMe: false, sameTab: false, presence: x.p }))];
@@ -21,8 +21,8 @@
     s.over = over; s.slow = setTimeout(() => s.ready || over(), 8000);
     ws.onmessage = e => {
       s.heard = now(); if (e.data === '.') return; let m; try { m = JSON.parse(e.data); } catch (x) { return; }
-      if (m[0] === 'w') { s.at = m[1]; s.peers = new Map(m[2].map(([id, n, p]) => [id, { v: n, p }])); if (!s.ready) { s.ready = true; wait = 300; say(s, JSON.stringify(['p', v, mine])); } fire(); }
-      else if (m[0] === 'p') { s.peers.set(m[1], { v: m[2], p: m[3] }); fire(); }
+      if (m[0] === 'w') { s.at = m[1]; const list = lists[s.at] = lists[s.at] || new Map(); list.clear(); for (const [id, n, p] of m[2]) list.set(id, { v: n, p }); s.peers = list; /* the server speaks to our newest connection only, so all connections to one server share a list */ if (!s.ready) { s.ready = true; wait = 300; say(s, JSON.stringify(['p', v, mine])); } fire(); }
+      else if (m[0] === 'p') { const o = s.peers.get(m[1]); if (!o || o.v < m[2]) { s.peers.set(m[1], { v: m[2], p: m[3] }); fire(); } }
       else if (m[0] === 'x') { s.peers.delete(m[1]); fire(); }
       else if (m[0] === 'm') got(m[1], m[2], m[3]);
     };
