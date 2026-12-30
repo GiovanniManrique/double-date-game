@@ -1,0 +1,8 @@
+/* The website version: a bigger scan code, and typing the room letters by hand. */
+.lobby { gap: 1rem; }
+.join { padding: 1.1rem 1.6rem; }
+.join .qr { width: min(24rem, 46vh); flex: none; border-radius: .6rem; overflow: hidden; }
+.join .qr svg { display: block; width: 100%; height: auto; }
+.byhand { line-height: 1.6; } .code { font-family: "Lilita One", sans-serif; font-weight: 400; letter-spacing: .14em; font-size: 1.35em; }
+.codebox { display: grid; gap: .8rem; width: min(22rem, 86vw); margin: 0 auto; text-align: center; } .codebox label { font-weight: 700; }
+.codebox input { font: 400 2.2rem "Lilita One", sans-serif; letter-spacing: .3em; text-align: center; text-transform: uppercase; padding: .5rem; border: 3px solid #1d2b53; border-radius: 1rem; width: 100%; box-sizing: border-box; background: #fff; color: #1d2b53; }

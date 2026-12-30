@@ -1,0 +1,17 @@
+/* Screens that belong to single mini games. */
+.got .bz { background: #ff5a52; color: #fff; opacity: 1; }
+.bomb.gone { animation: gone .5s both !important; }
+.ring { align-items: center; gap: .8rem; } .ring .arrow { width: 2.4rem; opacity: .8; } .ring small { min-height: 1.5rem; color: #fff; letter-spacing: .1em; }
+.qgrid h3.long { font-size: 1.4rem; line-height: 1.08; } .qgrid h3 { overflow-wrap: anywhere; line-height: 1.12; } #pad .gridk small, #dock .gridk small { overflow-wrap: anywhere; line-height: 1.1; }
+.pp small { text-align: center; line-height: 1.15; } .said span { min-width: 0; overflow-wrap: anywhere; } #scene h1, .lead { overflow-wrap: anywhere; }
+.turf .lit { outline: .5rem solid #fff; outline-offset: -.5rem; animation: lit .5s ease-in-out 4 alternate; } @keyframes lit { to { transform: scale(1.07); } } .turf b.long { font-size: .98rem; line-height: 1.02; }
+#scene .duel { position: relative; } .dq.pics .pic { min-height: 0; height: min(46rem, 100vh - var(--hud) - var(--dock) - 11rem); padding: 1.2rem 1.6rem; grid-template-rows: minmax(0, 1fr) auto; background: #fffdf6; box-shadow: 0 .8rem 0 #17323a33; }
+.dq.pics img { width: 100%; height: 100%; object-fit: contain; min-height: 0; } .dq.pics small { font: 900 1.75rem/1.2 var(--body, Figtree, sans-serif); padding-top: .6rem; text-wrap: balance; }
+.dq.pics + .dp, .duel:has(.pics) .dp { width: 14rem; }
+.sab { position: absolute; left: 50%; bottom: -1rem; translate: -50% 0; z-index: 3; background: #ff5a52; color: #fff; border: var(--line); border-radius: 1.4rem; padding: .8rem 1.8rem; font: 400 2.1rem/1.15 var(--disp); text-align: center; width: max-content; max-width: 90%; }
+.wall .pp { width: 17rem; } .wall .pp svg { width: 5rem; } .wall canvas { width: 100%; height: auto; border: var(--line); border-radius: 1rem; margin-top: .5rem; background: #fffdf6; }
+.lead .clock.in { vertical-align: middle; } .lead.note { font-size: 1.5rem; }
+@media (max-aspect-ratio: 1/1) { .dq.pics .pic { height: 44vh; } .wall .pp { width: 22vw; } .ring .arrow { display: none; } .duel:has(.pics) .dp { width: 9rem; } }
+.answers.two span { text-align: center; }
+#cap { border: .3rem solid var(--ink); box-shadow: 0 .4rem 0 #17323a33; }
+#gone { position: fixed; z-index: 46; left: 50%; bottom: calc(var(--dock) + 1.6rem); transform: translate(-50%, 1rem); max-width: min(92vw, 62rem); padding: .7rem 1.6rem; border: var(--line); border-radius: 1.4rem; background: var(--sun); color: var(--ink); font: 400 1.7rem/1.2 var(--disp); text-align: center; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; } #gone.on { opacity: 1; transform: translate(-50%, 0); }

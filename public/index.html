@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Double Date</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/play.css">
+<link rel="stylesheet" href="css/night.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/web.css">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d2b53">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="hud"></div>
+<div id="scene"></div>
+<div id="cap" role="status"></div>
+<div id="wipe"></div>
+<canvas id="fx"></canvas>
+<div id="dock"></div>
+<div id="tools"><button id="mute" aria-label="Sound"></button><button id="full" aria-label="Full screen"></button><button id="pbtn" aria-label="Pause"></button></div>
+<div id="pause"><div class="card"><h1>Paused</h1><button class="b big" data-sys="resume">Keep playing</button><button class="b" data-sys="skip">Skip this mini game</button><button class="b" data-sys="mute">Sound on or off</button><button class="b" data-sys="quit">End the game</button></div></div>
+<div id="phone"><div id="pad"></div><div id="pbar"></div></div>
+<main id="home">
+  <div class="hero"></div>
+  <h1 class="logo">Double Date</h1>
+  <p>Two couples, one island, a lot of pointing fingers.</p>
+  <div class="go">
+    <button class="b big" id="btv">This is the TV</button>
+    <button class="b big" id="bpad">Use as a controller</button>
+    <button class="b" id="bedit">Make it ours</button>
+  </div>
+  <small>Only have one device? Choose This is the TV and the controls show up on the same screen.</small>
+</main>
+<section id="editor" aria-label="Make it ours"></section>
+<script src="data/content.js"></script>
+<script src="data/boards1.js"></script>
+<script src="data/boards2.js"></script>
+<script src="data/boards3.js"></script>
+<script src="data/night.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/arcade.js"></script>
+<script src="js/net.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/host.js"></script>
+<script src="js/custom.js"></script>
+<script src="data/more.js"></script>
+<script src="js/more.js"></script>
+<script src="js/games.js"></script>
+<script src="js/board.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/web.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

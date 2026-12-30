@@ -1,0 +1,38 @@
+/* The phone gets the same sunburst, faces and bounce as the TV. */
+.phone #phone { background: repeating-conic-gradient(from 4deg at 50% 42%, #ffffff17 0 10deg, #ffffff00 10deg 20deg), radial-gradient(circle at 50% 42%, #2fbccb, #0c93a5 75%); }
+.phone #pad:not(.still) .pbody > *, .phone #pad .opts > .b, .phone #pad .row.extra > .b { animation: padin .3s cubic-bezier(.2, 1.4, .4, 1) both; }
+.phone #pad .pbody > :nth-child(2) { animation-delay: .03s; } .phone #pad .pbody > :nth-child(n+3), .phone #pad .opts > .b:nth-child(2) { animation-delay: .06s; } .phone #pad .opts > .b:nth-child(3) { animation-delay: .09s; } .phone #pad .opts > .b:nth-child(n+4) { animation-delay: .12s; }
+@keyframes padin { from { opacity: 0; transform: translateY(.9rem) scale(.96); } }
+.phone #pad h2 { color: #fff; -webkit-text-stroke: .22em var(--ink); paint-order: stroke fill; line-height: 1.15; letter-spacing: .01em; }
+.phone #pad .pbody > p:not(.cap) { align-self: center; background: #17323acc; color: #fff; border-radius: 1rem; padding: .35rem 1rem; }
+/* the button you tapped stays lit while the TV catches up */
+.phone #pad.busy { opacity: 1; } .phone #pad.busy .b:not(.picked), .phone #pad.busy .word { opacity: .45; } .phone #pad .picked { transform: translateY(.3rem); box-shadow: 0 0 0 .25rem #fff; }
+/* names with faces, items with prices */
+.phone #pad .opts.folk { grid-template-columns: 1fr 1fr; }
+.phone #pad .nmb { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .2rem; padding: .5rem .4rem .7rem; background: var(--c); color: #fff; overflow: hidden; }
+.phone #pad .nmb .face svg { width: 5.4rem; height: auto; } .phone #pad .nmb .tx { display: block; width: 100%; } .phone #pad .nmb b { display: block; font: 400 1.35rem/1.1 var(--disp); -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; overflow: hidden; text-overflow: ellipsis; } .phone #pad .nmb small { display: block; margin-top: .3rem; font: 800 .95rem/1.2 'Figtree', system-ui, sans-serif; color: var(--ink); background: #fff6e0e8; border-radius: .6rem; padding: .15rem .4rem; overflow-wrap: anywhere; }
+.phone #pad .folk .b:not(.nmb) { grid-column: 1 / -1; } .phone #pad .folk .nmb:nth-child(3):last-child, .phone #pad .folk .nmb:nth-child(3):has(+ .b:not(.nmb)) { grid-column: 1 / -1; }
+.phone #pbar .b { white-space: nowrap; } @media (max-width: 385px) { .phone #pbar { gap: .35rem; padding-inline: .4rem; } .phone #pbar .b { font-size: .88rem; padding-inline: .6rem; } }
+.phone #pad .rich { display: flex; align-items: center; gap: .8rem; text-align: left; padding: .7rem .9rem; } .phone #pad .rich > svg { flex: none; width: 2.8rem; height: 2.8rem; } .phone #pad .rich .tx { flex: 1; min-width: 0; } .phone #pad .rich b { display: block; font: 400 1.3rem/1.15 var(--disp); } .phone #pad .rich small { display: block; font: 700 1rem/1.25 'Figtree', system-ui, sans-serif; } .phone #pad .rich i { flex: none; display: flex; align-items: center; gap: .25rem; font: 400 1.5rem var(--disp); } .phone #pad .rich i svg { width: 1.6rem; height: 1.6rem; }
+/* waiting: your character, big, standing in a spotlight */
+.phone #pad .idle .cap { align-self: center; background: var(--ink); border-radius: 1.4rem; padding: .7rem 1.4rem; max-width: 100%; }
+.phone #pad .idle.s1 .me, .phone #pad .idle.s2 .me { flex-direction: column; align-self: center; gap: .3rem; background: none; border: 0; padding: 0; }
+.phone #pad .idle.s1 .face, .phone #pad .idle.s2 .face { position: relative; isolation: isolate; display: grid; place-items: center; } .phone #pad .idle.s1 .face::before, .phone #pad .idle.s2 .face::before { content: ''; position: absolute; z-index: -1; width: 112%; aspect-ratio: 1; border-radius: 50%; background: var(--c); border: .25rem solid var(--ink); }
+.phone #pad .idle.s1 .face svg { width: min(13rem, 34vh); } .phone #pad .idle.s2 .face svg { width: min(8rem, 22vh); }
+.phone #pad .idle .face svg { transform-origin: 50% 100%; animation: breathe 2.4s ease-in-out infinite; } @keyframes breathe { 50% { transform: scale(1.02, .975); } }
+.phone #pad .idle.s1 .me b, .phone #pad .idle.s2 .me b { flex: none; margin-top: .8rem; font: 400 2rem/1.1 var(--disp); color: #fff; -webkit-text-stroke: .22em var(--ink); paint-order: stroke fill; max-width: 100%; } .phone #pad .idle.s2 .me b { font-size: 1.5rem; }
+.phone #pad .idle.s1 .me > span:last-child, .phone #pad .idle.s2 .me > span:last-child { background: var(--cream); border: var(--line); border-radius: 1rem; padding: .2rem .9rem; }
+.phone #pad .idle.s2 { display: grid; grid-template-columns: 1fr 1fr; align-content: center; justify-items: center; } .phone #pad .idle.s2 .cap { grid-column: 1 / -1; }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .phone #pad .idle.s1 { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 2rem; } .phone #pad .idle.s1 .me:only-of-type, .phone #pad .idle.s1 .cap { grid-column: auto; } .phone #pad .idle.s1 .face svg { width: 32vh; }
+  .phone #pad .opts.folk { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .phone #pad .nmb .face svg { width: 3.4rem; } .phone #pad .folk .nmb:nth-child(n), .phone #pad .folk .b:not(.nmb) { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .phone #pad:not(.still) .pbody > *, .phone #pad .opts > .b, .phone #pad .idle .face svg { animation: none; } }
+/* mini games by their picture, and a buzzer worth hitting */
+.phone #pad .gm { display: flex; align-items: center; gap: .6rem; padding: .4rem .6rem; text-align: left; } .phone #pad .gm > svg { flex: none; width: 3.4rem; height: 3.4rem; } .phone #pad .gm b { font: 400 1.1rem/1.1 var(--disp); } .phone #pad .gms:not(.many) .gm { justify-content: center; } .phone #pad .gms:not(.many) .gm > svg { width: 5.4rem; height: 5.4rem; } .phone #pad .gms:not(.many) .gm b { font-size: 1.6rem; }
+.phone #pad .pad { background: radial-gradient(circle at 50% 38%, #ffffff55, #ffffff00 60%), var(--c); } .phone #pad .pad .face { order: -1; line-height: 0; } .phone #pad .pad .face svg { width: min(4.6rem, 12vh); height: auto; pointer-events: none; } .phone #pad .n1 .pad .face svg { width: min(11rem, 26vh); } .phone #pad .n2 .pad .face svg { width: min(7rem, 16vh); } .phone #pad .n1 .pad small { font-size: 1.4rem; }
+.phone #pad .duo1 .b { font: 400 1.7rem var(--disp); } .phone #pad .drawtop { align-self: center; background: #fff; border: var(--line); border-radius: 1rem; padding: .1rem 1rem; } .phone #pad .gridk small { color: #fff; }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .phone #pad .gm > svg { width: 2.4rem; height: 2.4rem; } .phone #pad .gm { padding: .2rem .5rem; } }
+.phone #pad .gm b { overflow-wrap: normal; } @media (max-width: 385px) { .phone #pad .many .gm { gap: .4rem; padding: .4rem; } .phone #pad .many .gm > svg { width: 2.6rem; height: 2.6rem; } .phone #pad .many .gm b { font-size: .98rem; } }
+.phone #pad.still .word b { animation: wordin .18s ease-out; } @keyframes wordin { from { transform: scale(.94); } }
+.phone #pad .sq { border-left: .9rem solid var(--c); padding-block: .4rem; } .phone #pad .sq em { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; background: var(--ink); color: #fff; border-radius: .6rem; font: 400 1.3rem var(--disp); } .phone #pad .sq .face svg { width: 2.8rem; }
