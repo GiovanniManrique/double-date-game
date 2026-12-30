@@ -16,7 +16,7 @@ wss.on('connection', (ws, req) => {
   if (!room) { if (rooms.size >= MAX_ROOMS) return ws.close(4001, 'busy'); rooms.set(code, room = new Map()); }
   let me = room.get(id);
   if (!me) { if (room.size >= MAX_PEERS) return ws.close(4001, 'full'); room.set(id, me = { v: 0, p: null, socks: [] }); }
-  me.socks.push(ws); while (me.socks.length > 6) me.socks.shift().close(4002, 'replaced');
+  me.socks.push(ws); while (me.socks.length > 8) me.socks.shift().close(4002, 'replaced');
   let alive = Date.now(), budget = 400, gone = false;
   const everyone = () => ['w', INSTANCE, [...room].filter(([k, x]) => k !== id && x.p).map(([k, x]) => [k, x.v, x.p])];
   send(ws, everyone());

@@ -32,10 +32,13 @@
   let sought = 0, beat = false;
   setInterval(() => {
     const n = now(); beat = !beat; for (const s of [...socks]) { if (!s.ready) continue; if (n - s.heard > 10000 || (beat && !say(s, '.'))) s.over(); }
-    const live = socks.filter(s => s.ready); if (!live.length) return; const young = Math.max(...live.map(s => s.born));
-    if (n - young > (live.length < 2 ? 2500 : 110000) && socks.length === live.length) open(); // always two, and a fresh one well before the old one runs out
-    for (const s of live) if (n - s.born > 230000 && live.some(o => o !== s && n - o.born > 3000 && o.born > s.born)) s.over();
-    if (PHONE && !hasTV() && n - sought > 2800 && n - young > 1200) { sought = n; if (socks.length > 2) socks[0].over(); open(); } // the TV may be on another copy of the server
+    const live = socks.filter(s => s.ready); if (!live.length) return; const young = Math.max(...live.map(s => s.born)), old = s => n - s.born;
+    // Two at a time, a fresh one well before the old one runs out, and more tries when somebody is only reachable through an old one (the host may run several copies of the server).
+    const thin = [...all().keys()].some(id => !live.some(s => old(s) < 170000 && s.peers.has(id)));
+    if (socks.length === live.length && live.length < 6 && (n - young > 110000 || (live.length < 2 && n - young > 2500) || (thin && n - young > 3000))) open();
+    const spare = s => live.some(o => o !== s && o.born > s.born && n - o.born > 2000) && [...s.peers.keys()].every(id => live.some(o => o !== s && o.born > s.born && o.peers.has(id)));
+    for (const s of [...live]) if ((old(s) > 230000 || live.length > 3) && spare(s)) { live.splice(live.indexOf(s), 1); s.over(); }
+    if (PHONE && !hasTV() && n - sought > 2800 && n - young > 1200) { sought = n; if (socks.length > 3) socks[0].over(); open(); } // the TV may be on another copy of the server
   }, 1500);
   const poke = () => { // back from a lock screen or a wifi change: trust nothing that does not answer at once
     if (document.hidden) return; wait = 300; if (!socks.length) { clearTimeout(timer); return open(); }
