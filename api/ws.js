@@ -3,7 +3,7 @@ import http from 'node:http';
 import { WebSocketServer } from 'ws';
 
 const rooms = new Map(), MAX_PEERS = 16, MAX_ROOMS = 500, INSTANCE = Math.random().toString(36).slice(2, 8);
-const server = http.createServer();
+const server = http.createServer((req, res) => { res.writeHead(426, { 'content-type': 'text/plain' }); res.end('This address is only for the live link.'); });
 const sameSite = req => { try { return new URL(req.headers.origin).host === (req.headers['x-forwarded-host'] || req.headers.host); } catch { return false; } };
 const wss = new WebSocketServer({ server, maxPayload: 600_000, verifyClient: ({ req }) => sameSite(req) });
 const send = (ws, m) => { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); };
